@@ -443,9 +443,9 @@ class Flog < MethodBasedSexpProcessor
 
   def process_cdecl exp
     name = exp.shift
-    val  = exp.shift
+    val  = exp.shift # missing if masgn
 
-    if val.sexp_type == :iter then # eg X = Class.new do ... end
+    if val and val.sexp_type == :iter then # eg X = Class.new do ... end
       in_klass name do
         add_to_score :assignment # inside in_klass keeps distance correct
         process val

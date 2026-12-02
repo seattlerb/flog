@@ -633,6 +633,15 @@ class TestFlog < FlogTest
     assert_process sexp, 3.162, :c => 1.0, :assignment => 3.0
   end
 
+  def test_process_masgn_cdecl
+    # A, B = []
+    sexp = s(:masgn,
+             s(:array, s(:cdecl, :A), s(:cdecl, :B)),
+             s(:to_ary, s(:array)))
+
+    assert_process sexp, 3.0, assignment: 3.0
+  end
+
   def test_process_module
     @klass = "X::Y"
 
